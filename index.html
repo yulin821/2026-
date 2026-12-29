@@ -1,0 +1,797 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>快樂學堂｜小學生學習網站 (Laman Pembelajaran Murid)</title>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+
+<style>
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  padding-top: 56px;
+  font-family: "Microsoft JhengHei", "PingFang TC", sans-serif;
+  background: #fbfdff;
+}
+
+.navbar-brand {
+  font-weight: bold;
+  font-size: 1.4rem;
+}
+
+.carousel-item {
+  height: 340px;
+  text-align: center;
+  color: #fff;
+}
+
+.slide1 { background: #1d6fb8; }
+.slide2 { background: #b83b5e; }
+.slide3 { background: #247a4d; }
+
+section {
+  padding-top: 80px;
+}
+
+.nav-pills .nav-link {
+  border: 0;
+  background: none;
+  cursor: pointer;
+  color: #333;
+}
+
+.nav-pills .nav-link.active {
+  background: #1d6fb8;
+  color: #fff;
+}
+
+.course {
+  border-top: 8px solid;
+}
+
+.course .card-title {
+  font-weight: bold;
+}
+
+#s4 {
+  padding-bottom: 60px;
+}
+
+.toTop-arrow {
+  display: none;
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 1050;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 50%;
+  background: #333;
+  color: #fff;
+}
+
+.banner {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ph {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2 / 1;
+  object-fit: cover;
+  background: #e9ecef;
+  color: #555;
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.card-img-top.ph {
+  aspect-ratio: 8 / 5;
+  margin-bottom: 0;
+}
+
+.ms {
+  display: block;
+  font-size: max(.7em, 12px);
+  font-weight: normal;
+  opacity: .85;
+  line-height: 1.35;
+}
+
+.carousel-indicators {
+  z-index: 5;
+}
+
+.carousel-control-prev,
+.carousel-control-next {
+  z-index: 6;
+}
+
+@media (max-width: 575px) {
+  .carousel-item {
+    height: 220px;
+  }
+}
+</style>
+</head>
+
+<body id="top">
+
+<!-- 回到頂端 -->
+<button type="button" id="BackTop" class="toTop-arrow" aria-label="回到頂端">
+  ▲
+</button>
+
+<!-- 導覽列 -->
+<nav class="navbar navbar-expand-md navbar-light bg-light fixed-top">
+
+  <a class="navbar-brand" href="#top">
+    📚 快樂學堂
+    <span class="ms" lang="ms">Sekolah Ceria</span>
+  </a>
+
+  <button class="navbar-toggler" type="button"
+    data-toggle="collapse"
+    data-target="#collapsibleNavbar"
+    aria-label="開啟選單">
+
+    <span class="navbar-toggler-icon"></span>
+  </button>
+
+  <div class="collapse navbar-collapse" id="collapsibleNavbar">
+
+    <ul class="navbar-nav ml-auto">
+
+      <li class="nav-item">
+        <a class="nav-link" href="#s1">
+          網站介紹
+          <span class="ms" lang="ms">Pengenalan Laman</span>
+        </a>
+      </li>
+
+      <li class="nav-item">
+        <a class="nav-link" href="#s2">
+          學習課程
+          <span class="ms" lang="ms">Kursus Pembelajaran</span>
+        </a>
+      </li>
+
+      <li class="nav-item">
+        <a class="nav-link" href="#s3">
+          學習活動
+          <span class="ms" lang="ms">Aktiviti Pembelajaran</span>
+        </a>
+      </li>
+
+      <li class="nav-item">
+        <a class="nav-link" href="#s4">
+          聯絡資訊
+          <span class="ms" lang="ms">Hubungi Kami</span>
+        </a>
+      </li>
+
+    </ul>
+  </div>
+</nav>
+
+<!-- 首頁輪播 -->
+<div id="myCarousel" class="carousel slide" data-ride="carousel">
+
+  <ol class="carousel-indicators">
+    <li data-target="#myCarousel" data-slide-to="0" class="active"></li>
+    <li data-target="#myCarousel" data-slide-to="1"></li>
+    <li data-target="#myCarousel" data-slide-to="2"></li>
+  </ol>
+
+  <div class="carousel-inner">
+
+    <div class="carousel-item active slide1">
+      <img class="banner"
+        src="https://cdn.imagetourls.com/uploads/tyImg/1dylp1aIg.png"
+        alt="快樂學堂首頁圖片">
+    </div>
+
+    <div class="carousel-item slide2">
+      <img class="banner"
+        src="https://cdn.imagetourls.com/uploads/tyImg/60TIAxHS.png"
+        alt="快樂學堂學習圖片">
+    </div>
+
+    <div class="carousel-item slide3">
+      <img class="banner"
+        src="https://cdn.imagetourls.com/uploads/tyImg/lQd56dhZ.png"
+        alt="快樂學堂活動圖片">
+    </div>
+
+  </div>
+
+  <a class="carousel-control-prev"
+    href="#myCarousel"
+    role="button"
+    data-slide="prev"
+    aria-label="上一張">
+
+    <span class="carousel-control-prev-icon"></span>
+  </a>
+
+  <a class="carousel-control-next"
+    href="#myCarousel"
+    role="button"
+    data-slide="next"
+    aria-label="下一張">
+
+    <span class="carousel-control-next-icon"></span>
+  </a>
+
+</div>
+
+<!-- 網站介紹 -->
+<section id="s1" class="container">
+
+  <h1>
+    網站介紹
+    <span class="ms" lang="ms">Pengenalan Laman</span>
+  </h1>
+
+  <hr>
+
+  <div class="row">
+
+    <!-- 低年級 -->
+    <div class="col-sm-6">
+
+      <img class="ph"
+        src="https://cdn.imagetourls.com/uploads/tyImg/Dq5pszIJ.png"
+        alt="低年級學習圖片">
+
+      <h3>
+        【低年級：一至三年級】
+        <span class="ms" lang="ms">Tahap 1: Tahun 1 hingga 3</span>
+      </h3>
+
+      <p>
+        打好聽、說、讀、寫和基本觀察能力，透過故事、遊戲和圖片，讓學習變得有趣。
+
+        <span class="ms" lang="ms">
+          Membina kemahiran mendengar, bertutur, membaca, menulis dan memerhati melalui cerita, permainan dan gambar supaya pembelajaran menyeronokkan.
+        </span>
+      </p>
+
+    </div>
+
+    <!-- 高年級 -->
+    <div class="col-sm-6">
+
+      <img class="ph"
+        src="https://cdn.imagetourls.com/uploads/tyImg/1076OseVF.png"
+        alt="高年級學習圖片">
+
+      <h3>
+        【高年級：四至六年級】
+        <span class="ms" lang="ms">Tahap 2: Tahun 4 hingga 6</span>
+      </h3>
+
+      <p>
+        加強理解、寫作和思考能力，學習做實驗、讀地圖、認識歷史，為升上中學做準備。
+
+        <span class="ms" lang="ms">
+          Mengukuhkan kefahaman, penulisan dan pemikiran, menjalankan eksperimen, membaca peta dan mengenali sejarah sebagai persediaan ke sekolah menengah.
+        </span>
+      </p>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- 學習課程 -->
+<section id="s2" class="container">
+
+  <h1>
+    學習課程
+    <span class="ms" lang="ms">Kursus Pembelajaran</span>
+  </h1>
+
+  <hr>
+
+  <p>
+    先選年級，看看七個科目要學什麼。
+    <span class="ms" lang="ms">
+      Pilih tahun untuk melihat kandungan tujuh mata pelajaran.
+    </span>
+  </p>
+
+  <ul class="nav nav-pills mb-3" id="gradeTabs"></ul>
+
+  <div class="row" id="courseList"></div>
+
+</section>
+
+<!-- 學習活動 -->
+<section id="s3" class="container">
+
+  <h1>
+    學習活動
+    <span class="ms" lang="ms">Aktiviti Pembelajaran</span>
+  </h1>
+
+  <hr>
+
+  <img class="ph"
+    src="https://cdn.imagetourls.com/uploads/tyImg/1bG2LfdgC.png"
+    alt="學習活動圖片">
+
+  <div class="table-responsive">
+  <table class="table">
+
+    <thead>
+      <tr>
+        <th>
+          活動
+          <span class="ms" lang="ms">Aktiviti</span>
+        </th>
+
+        <th>
+          時間
+          <span class="ms" lang="ms">Masa</span>
+        </th>
+
+        <th>
+          內容
+          <span class="ms" lang="ms">Kandungan</span>
+        </th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr class="table-info">
+        <td>
+          閱讀時間
+          <span class="ms" lang="ms">Masa Membaca</span>
+        </td>
+
+        <td>
+          每週一
+          <span class="ms" lang="ms">Setiap Isnin</span>
+        </td>
+
+        <td>
+          三語故事分享
+          <span class="ms" lang="ms">Perkongsian cerita tiga bahasa</span>
+        </td>
+      </tr>
+
+      <tr>
+        <td>
+          小小科學家
+          <span class="ms" lang="ms">Saintis Cilik</span>
+        </td>
+
+        <td>
+          每週三
+          <span class="ms" lang="ms">Setiap Rabu</span>
+        </td>
+
+        <td>
+          動手做實驗
+          <span class="ms" lang="ms">Menjalankan eksperimen</span>
+        </td>
+      </tr>
+
+      <tr class="table-info">
+        <td>
+          好行為之星
+          <span class="ms" lang="ms">Bintang Budi Pekerti</span>
+        </td>
+
+        <td>
+          每週五
+          <span class="ms" lang="ms">Setiap Jumaat</span>
+        </td>
+
+        <td>
+          分享幫助別人的事
+          <span class="ms" lang="ms">Berkongsi pengalaman membantu orang lain</span>
+        </td>
+      </tr>
+
+    </tbody>
+  </table>
+  </div>
+
+</section>
+
+<!-- 聯絡資訊 -->
+<section id="s4" class="container">
+
+  <h1>
+    聯絡資訊
+    <span class="ms" lang="ms">Hubungi Kami</span>
+  </h1>
+
+  <hr>
+
+  <img class="ph"
+    src="https://cdn.imagetourls.com/uploads/tyImg/hhe46L6G.png"
+    alt="學校照片或地圖">
+
+  <h4>
+    快樂學堂
+    <span class="ms" lang="ms">Sekolah Ceria</span>
+  </h4>
+
+  <p>
+    地址：Taman Ban Aik, 71800 Nilai, Negeri Sembilan,Malaysia.
+    <span class="ms" lang="ms">Alamat: Taman Ban Aik, 71800 Nilai, Negeri Sembilan,Malaysia.</span>
+
+    <br>
+
+    電話：011-1234567
+    <span class="ms" lang="ms">Telefon: 011-1234567</span>
+
+    <br>
+
+    電郵：happyschool2026@.edu.my
+    <span class="ms" lang="ms">E-mel: happyschool2026@.edu.my</span>
+  </p>
+
+</section>
+
+<!-- JavaScript -->
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+
+// 七個科目的圖片網址
+const subjectImages = [
+  "https://cdn.imagetourls.com/uploads/tyImg/19B0c7tEZ.jpg",
+  "https://cdn.imagetourls.com/uploads/tyImg/Kmurp9yi.jpg",
+  "https://cdn.imagetourls.com/uploads/tyImg/1c58jj8hV.jpg",
+  "https://cdn.imagetourls.com/uploads/tyImg/RioObvNG.jpg",
+  "https://cdn.imagetourls.com/uploads/tyImg/1bRr4EtR2.jpg",
+  "https://cdn.imagetourls.com/uploads/tyImg/oCIUfSRj.jpg",
+  "https://cdn.imagetourls.com/uploads/tyImg/WmPIv48X.jpg"
+];
+
+
+// 科目資料
+
+const subjects = [
+
+  ["國語（馬來文）", "🇲🇾", "#c0392b", [
+    "認識字母、音節和簡單詞語",
+    "讀短句、日常問候用語",
+    "閱讀短文、基本詞綴",
+    "造句與段落寫作",
+    "理解問答、常用諺語",
+    "作文與閱讀理解綜合練習"
+  ]],
+
+  ["華語", "🀄", "#d35400", [
+    "漢語拼音、筆畫和常用字",
+    "詞語和看圖造句",
+    "閱讀短文、寫段落",
+    "記敘文寫作、成語",
+    "說明文、閱讀分析",
+    "各類作文與綜合複習"
+  ]],
+
+  ["英語", "🔤", "#1d6fb8", [
+    "字母、自然拼讀、打招呼",
+    "簡單句子和生活詞彙",
+    "短篇故事、現在式",
+    "過去式、段落寫作",
+    "閱讀理解、口語表達",
+    "文法複習與短文寫作"
+  ]],
+
+  ["科學", "🔬", "#247a4d", [
+    "認識五官、動植物",
+    "光與暗、基本生活需要",
+    "牙齒、食物和磁鐵",
+    "人體呼吸、植物的反應",
+    "微生物、能源和電",
+    "食物保存、宇宙與實驗技能"
+  ]],
+
+  ["地理", "🗺️", "#16807a", [
+    "認識我的家和學校",
+    "方向：東南西北",
+    "看簡單地圖和圖例",
+    "馬來西亞各州與首府",
+    "地形、氣候和資源",
+    "東南亞鄰國與環境保護"
+  ]],
+
+  ["歷史", "🏛️", "#8e5a2b", [
+    "我和家人的故事",
+    "學校與社區的過去",
+    "傳統節日和文化",
+    "什麼是歷史、早期王國",
+    "馬六甲王朝與國家歷程",
+    "獨立、馬來西亞成立與國家發展"
+  ]],
+
+  ["Moral（道德）", "🤝", "#7d3c98", [
+    "有禮貌、愛乾淨",
+    "幫助家人、尊敬師長",
+    "誠實和負責任",
+    "尊重不同文化",
+    "合作、公平和勇氣",
+    "愛護社會與國家"
+  ]]
+
+];
+
+
+// 馬來文課程介紹
+
+const ms = [
+
+  ["Bahasa Melayu", [
+    "Kenal huruf, suku kata, perkataan mudah",
+    "Baca ayat pendek dan ucapan harian",
+    "Baca petikan pendek, imbuhan asas",
+    "Bina ayat dan menulis perenggan",
+    "Pemahaman dan peribahasa",
+    "Latihan karangan dan pemahaman"
+  ]],
+
+  ["Bahasa Cina", [
+    "Pinyin, strok dan huruf biasa",
+    "Perkataan dan bina ayat berdasarkan gambar",
+    "Baca petikan dan tulis perenggan",
+    "Karangan cerita dan simpulan bahasa",
+    "Teks penerangan dan analisis bacaan",
+    "Pelbagai karangan dan ulang kaji"
+  ]],
+
+  ["Bahasa Inggeris", [
+    "Huruf, fonik dan ucapan",
+    "Ayat mudah dan kosa kata harian",
+    "Cerita pendek dan kala kini",
+    "Kala lampau dan penulisan perenggan",
+    "Pemahaman dan pertuturan",
+    "Ulang kaji tatabahasa dan karangan pendek"
+  ]],
+
+  ["Sains", [
+    "Deria, haiwan dan tumbuhan",
+    "Terang dan gelap, keperluan asas hidup",
+    "Gigi, makanan dan magnet",
+    "Pernafasan manusia dan gerak balas tumbuhan",
+    "Mikroorganisma, tenaga dan elektrik",
+    "Pengawetan makanan, angkasa dan kemahiran eksperimen"
+  ]],
+
+  ["Geografi", [
+    "Kenali rumah dan sekolah saya",
+    "Arah mata angin",
+    "Baca peta mudah dan petunjuk",
+    "Negeri dan ibu negeri di Malaysia",
+    "Bentuk muka bumi, iklim dan sumber",
+    "Negara jiran Asia Tenggara dan alam sekitar"
+  ]],
+
+  ["Sejarah", [
+    "Kisah saya dan keluarga",
+    "Sejarah sekolah dan komuniti",
+    "Perayaan dan budaya",
+    "Maksud sejarah dan kerajaan awal",
+    "Kesultanan Melayu Melaka dan sejarah negara",
+    "Kemerdekaan, pembentukan Malaysia dan pembangunan"
+  ]],
+
+  ["Pendidikan Moral", [
+    "Bersopan dan menjaga kebersihan",
+    "Bantu keluarga, hormati guru",
+    "Jujur dan bertanggungjawab",
+    "Hormati budaya lain",
+    "Kerjasama, keadilan dan keberanian",
+    "Sayangi masyarakat dan negara"
+  ]]
+
+];
+
+
+// 六個年級
+
+const grades = ["一", "二", "三", "四", "五", "六"];
+
+
+// 圖片載入失敗時顯示替代圖片
+
+function placeholder(img) {
+
+  if (img.dataset.fallbackDone === "true") {
+    return;
+  }
+
+  img.dataset.fallbackDone = "true";
+
+  const width = img.classList.contains("banner") ? 1200 : 600;
+  const height = img.classList.contains("banner") ? 400 : 300;
+
+  const svg = `
+    <svg xmlns="http://www.w3.org/2000/svg"
+      width="${width}" height="${height}">
+
+      <rect width="100%" height="100%" fill="#dde2e7"/>
+
+      <g font-family="sans-serif"
+        font-size="28"
+        fill="#555"
+        text-anchor="middle">
+
+        <text x="50%" y="48%">圖片暫時無法顯示</text>
+        <text x="50%" y="60%" font-size="18">請檢查圖片網址</text>
+
+      </g>
+    </svg>
+  `;
+
+  img.src = "data:image/svg+xml;charset=utf-8,"
+    + encodeURIComponent(svg);
+
+}
+
+
+// 顯示選定年級的課程
+
+function showGrade(g) {
+
+  $("#gradeTabs .nav-link")
+    .removeClass("active")
+    .eq(g)
+    .addClass("active");
+
+  $("#courseList").html(
+
+    subjects.map(([name, icon, color, intro], s) => `
+
+      <div class="col-sm-6 col-lg-4 mb-4">
+
+        <div class="card course h-100"
+          style="border-top-color:${color}">
+
+          <img
+            class="card-img-top ph"
+            src="${subjectImages[s]}"
+            alt="${name}課程圖片"
+            loading="lazy">
+
+          <div class="card-body">
+
+            <h4 class="card-title">
+
+              ${icon} ${name}
+
+              <span class="ms" lang="ms">
+                ${ms[s][0]}
+              </span>
+
+            </h4>
+
+            <p class="card-text">
+
+              ${grades[g]}年級：${intro[g]}
+
+              <span class="ms" lang="ms">
+                Tahun ${g + 1}: ${ms[s][1][g]}
+              </span>
+
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    `).join("")
+
+  );
+
+}
+
+
+// 網頁載入完成後執行
+
+$(document).ready(function () {
+
+  // 建立六個年級按鈕
+
+  grades.forEach((n, i) => {
+
+    const button = $('<button type="button" class="nav-link"></button>');
+
+    button.html(`
+      ${n}年級
+      <span class="ms" lang="ms">
+        Tahun ${i + 1}
+      </span>
+    `);
+
+    button.on("click", function () {
+      showGrade(i);
+    });
+
+    $('<li class="nav-item"></li>')
+      .append(button)
+      .appendTo("#gradeTabs");
+
+  });
+
+
+  // 預設顯示一年級
+
+  showGrade(0);
+
+
+  // 輪播設定
+
+  $("#myCarousel").carousel({
+    interval: 5000,
+    pause: "hover",
+    wrap: true
+  });
+
+
+  // 回到頂端
+
+  $("#BackTop").click(function () {
+    $("html, body").animate({
+      scrollTop: 0
+    }, 500);
+  });
+
+
+  // 滾動時顯示或隱藏回頂端按鈕
+
+  $(window).scroll(function () {
+
+    $("#BackTop").toggle(
+      $(this).scrollTop() > 300
+    );
+
+  }).scroll();
+
+
+  // 手機選單點擊後自動收起
+
+  $(".navbar-nav .nav-link").click(function () {
+
+    $("#collapsibleNavbar").collapse("hide");
+
+  });
+
+
+  // 監測頁面上所有圖片載入錯誤
+
+  document.querySelectorAll("img").forEach(function(img) {
+
+    img.addEventListener("error", function() {
+      placeholder(img);
+    });
+
+  });
+
+});
+
+</script>
+
+</body>
+</html>
